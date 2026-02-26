@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>프리셋 계산기 - 데모</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #0d0e12;
+  --s1:      #16181f;
+  --s2:      #1e2029;
+  --s3:      #272a36;
+  --border:  #2e3140;
+  --blue:    #4f8ef7;
+  --blue-lo: rgba(79,142,247,.18);
+  --green:   #34c98a;
+  --red:     #f05e5e;
+  --red-lo:  rgba(240,94,94,.15);
+  --text:    #dde0ee;
+  --sub:     #8890aa;
+  --mono:    'JetBrains Mono', monospace;
+  --sans:    'Noto Sans KR', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+button, select, input { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+html {
+  width: 100%;
+  height: 100%;
+  font-size: clamp(20px, 5.2vw, 26px);
+  background: var(--bg);
+}
+body {
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 4vw 10px;
+}
+
+@media (min-width: 769px) {
+  .app {
+    padding: 0 20px 10px;
+    box-shadow: 0 0 40px rgba(0,0,0,.3);
+  }
+  body {
+    padding: 20px 0;
+  }
+}
+
+.hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0 0;
+  margin-bottom: 10px;
+}
+.logo {
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+select, input {
+  width: 100%;
+  background: var(--s1);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  border-radius: 14px;
+  padding: min(3.5vw, 17px) min(10vw, 48px) min(3.5vw, 17px) min(4vw, 19px);
+  font-family: var(--sans);
+  font-size: max(1rem, 18px);
+  outline: none;
+  -webkit-appearance: none;
+  min-height: min(11vw, 53px);
+}
+
+.calc-display {
+  background: var(--s1);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  margin-bottom: 10px;
+  padding: min(3.5vw, 17px) min(4.5vw, 22px);
+}
+.display-formula {
+  font-family: var(--mono);
+  font-size: clamp(13px, 3.5vw, 17px);
+  color: var(--sub);
+  min-height: min(5vw, 24px);
+  margin-bottom: min(1.5vw, 7px);
+}
+.display-value {
+  font-family: var(--mono);
+  font-size: clamp(38px, 10vw, 54px);
+  font-weight: 700;
+  color: var(--text);
+  text-align: right;
+}
+.display-value.confirmed { color: var(--green); }
+
+.sec-label-slim {
+  font-size: clamp(13px, 3.5vw, 17px);
+  color: var(--sub);
+  text-transform: uppercase;
+  margin-bottom: min(2vw, 10px);
+  font-weight: 600;
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: min(2.5vw, 12px);
+  margin-bottom: 10px;
+}
+.preset-btn {
+  background: var(--s1);
+  border: 1.5px solid var(--border);
+  border-radius: min(3.5vw, 17px);
+  color: var(--text);
+  padding: min(4.5vw, 22px) min(3.5vw, 17px);
+  cursor: pointer;
+  text-align: left;
+  min-height: min(min(22vw, 106px), 11vh);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.preset-btn:disabled { opacity: 0.35; }
+.preset-btn .lbl {
+  font-size: clamp(17px, 5.5vw, 24px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.preset-btn .val {
+  font-family: var(--mono);
+  font-size: clamp(16px, 5.2vw, 22px);
+  margin-top: min(1.5vw, 7px);
+  font-weight: 700;
+}
+.preset-btn .val.p { color: var(--green); }
+.preset-btn .val.n { color: var(--red); }
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: min(2.5vw, 12px);
+  margin-bottom: 5px;
+}
+.key-num, .key-fn, .key-confirm {
+  background: var(--s1);
+  border: 1.5px solid var(--border);
+  border-radius: min(3vw, 14px);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: clamp(24px, 7vw, 32px);
+  font-weight: 600;
+  cursor: pointer;
+  min-height: min(min(17vw, 82px), 8.5vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.key-zero { grid-column: span 3; }
+.key-fn {
+  background: var(--s2);
+  color: var(--sub);
+  font-size: clamp(20px, 6vw, 28px);
+}
+.key-reset {
+  background: rgba(240,94,94,.15);
+  border-color: #f05e5e;
+  color: #f05e5e;
+  font-size: clamp(16px, 4.8vw, 22px);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 700;
+}
+.key-reset:active {
+  background: #f05e5e;
+  color: #fff;
+  transform: scale(.95);
+}
+.key-confirm {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+  grid-row: span 2;
+  font-size: clamp(18px, 5vw, 24px);
+}
+.key-num:active, .key-fn:active { transform: scale(.95); }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="hd">
+    <div class="logo">PRESET<span style="color:var(--sub);font-weight:400">/CALC</span></div>
+  </header>
+
+  <div style="margin-bottom:10px;">
+    <select>
+      <option>예제 타입</option>
+    </select>
+  </div>
+
+  <div class="calc-display">
+    <div class="display-formula">10,000 + 50 - 100 = 9,950</div>
+    <div class="display-value confirmed">9,950</div>
+  </div>
+
+  <div class="sec-label-slim">프리셋 버튼</div>
+  <div class="preset-grid">
+    <button class="preset-btn">
+      <span class="lbl">추가요금</span>
+      <span class="val p">+15</span>
+    </button>
+    <button class="preset-btn">
+      <span class="lbl">실비요</span>
+      <span class="val n">-100</span>
+    </button>
+    <button class="preset-btn">
+      <span class="lbl">예비</span>
+      <span class="val p">+1,000</span>
+    </button>
+    <button class="preset-btn">
+      <span class="lbl">예비치</span>
+      <span class="val p">+10,000</span>
+    </button>
+    <button class="preset-btn" disabled>
+      <span class="lbl">버튼5</span>
+      <span class="val p">+50</span>
+    </button>
+    <button class="preset-btn" disabled>
+      <span class="lbl">버튼6</span>
+      <span class="val n">-20</span>
+    </button>
+  </div>
+
+  <div class="sec-label-slim">숫자 입력</div>
+  <div class="keypad">
+    <button class="key-num">7</button>
+    <button class="key-num">8</button>
+    <button class="key-num">9</button>
+    <button class="key-fn key-reset">리셋</button>
+    
+    <button class="key-num">4</button>
+    <button class="key-num">5</button>
+    <button class="key-num">6</button>
+    <button class="key-fn">←</button>
+    
+    <button class="key-num">1</button>
+    <button class="key-num">2</button>
+    <button class="key-num">3</button>
+    <button class="key-confirm">확정</button>
+    
+    <button class="key-num key-zero">0</button>
+  </div>
+</div>
+
+<script>
+(function scaleForMobile() {
+  const w = window.innerWidth;
+  const base = Math.min(Math.max(w / 390 * 20, 20), 26);
+  document.documentElement.style.fontSize = base + 'px';
+  
+  window.addEventListener('resize', () => {
+    const nw = window.innerWidth;
+    const nb = Math.min(Math.max(nw / 390 * 20, 20), 26);
+    document.documentElement.style.fontSize = nb + 'px';
+  });
+})();
+</script>
+
+</body>
+</html>

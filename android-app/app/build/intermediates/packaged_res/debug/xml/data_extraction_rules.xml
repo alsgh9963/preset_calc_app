@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 이상 백업 규칙 -->
+<data-extraction-rules>
+    <!-- 구글 드라이브 클라우드 백업 -->
+    <cloud-backup>
+        <include domain="database" path="preset_calc_db"/>
+        <include domain="database" path="preset_calc_db-shm"/>
+        <include domain="database" path="preset_calc_db-wal"/>
+    </cloud-backup>
+    <!-- 기기 간 직접 이전 (기기 교체 시) -->
+    <device-transfer>
+        <include domain="database" path="preset_calc_db"/>
+        <include domain="database" path="preset_calc_db-shm"/>
+        <include domain="database" path="preset_calc_db-wal"/>
+    </device-transfer>
+</data-extraction-rules>

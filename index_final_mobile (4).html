@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/235/235191.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>프리셋 계산기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════
+   GAS iframe 전체 채우기: html, body 모두 100%
+══════════════════════════════════════════════════════════ */
+:root {
+  --bg:      #0d0e12;
+  --s1:      #16181f;
+  --s2:      #1e2029;
+  --s3:      #272a36;
+  --border:  #2e3140;
+  --blue:    #4f8ef7;
+  --blue-lo: rgba(79,142,247,.18);
+  --green:   #34c98a;
+  --red:     #f05e5e;
+  --red-lo:  rgba(240,94,94,.15);
+  --text:    #dde0ee;
+  --sub:     #8890aa;
+  --mono:    'JetBrains Mono', monospace;
+  --sans:    'Noto Sans KR', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ══ 300ms 딜레이 제거 + 자연스러운 터치 반응 ═══════════════
+   touch-action: manipulation → 더블탭 줌 없음을 브라우저에 선언
+   → 300ms 딜레이 제거하되, 터치 종료 시 실행으로 자연스러움 유지
+════════════════════════════════════════════════════════════ */
+button, select, input, a, .p-btn, .tab, .tag-x, .sm-btn, .reset-btn, .btn-add, .btn-add-full {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ══════════════════════════════════════════════════════════
+   GAS iframe 모바일 스케일링 핵심
+   - font-size를 vw 기반으로 → 화면 너비에 비례해 자동 확대
+   - clamp(최소, 기준, 최대) 로 데스크탑에서 너무 커지는 것 방지
+   - JS에서 window.innerWidth 감지 후 추가 보정
+══════════════════════════════════════════════════════════ */
+html {
+  width: 100%;
+  height: 100%;
+  /* 390px(iPhone 기준)에서 4.1vw = 16px, 430px에서 ≈17.6px */
+  font-size: clamp(20px, 5.2vw, 26px);
+  background: var(--bg);
+}
+body {
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+/* ── 앱 래퍼 ──────────────────────────────────────────── */
+.app {
+  width: 100%;
+  max-width: 480px; /* PC에서 모바일 크기로 제한 */
+  margin: 0 auto; /* 중앙 정렬 */
+  /* 패딩 축소해서 더 많이 보이게 */
+  padding: 0 4vw 10px;
+}
+
+/* PC에서 보기 좋게 추가 스타일 */
+@media (min-width: 769px) {
+  .app {
+    padding: 0 20px 10px; /* PC에서는 고정 패딩 */
+    box-shadow: 0 0 40px rgba(0,0,0,.3); /* 약간의 그림자 */
+  }
+  body {
+    padding: 20px 0; /* 상하 여백 */
+  }
+}
+
+/* ══ 헤더 ════════════════════════════════════════════════ */
+.hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0 0;
+  margin-bottom: 10px;
+}
+.logo {
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: -.3px;
+}
+.logo span { color: var(--sub); font-weight: 400; }
+
+.db-btn {
+  background: var(--s2);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  color: var(--sub);
+  padding: 6px 12px;
+  font-size: .75rem;
+  font-family: var(--sans);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all .15s;
+}
+.db-btn:active { opacity: .7; }
+
+/* ══ 상단 탭 ══════════════════════════════════════════════ */
+.tabs {
+  display: flex;
+  gap: 0;
+  background: var(--s1);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 4px;
+  margin-bottom: 12px;
+}
+.tab {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 0;
+  font-size: 1.1rem;
+  font-family: var(--sans);
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--sub);
+  background: none;
+  transition: all .2s ease;
+}
+.tab:active:not(.on) {
+  background: rgba(79,142,247,.1);
+  transform: scale(0.97);
+}
+.tab.on {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(79,142,247,.35);
+}
+
+.panel { display: none; }
+.panel.on { display: block; }
+
+/* ══ 공통 입력 ════════════════════════════════════════════
+   min(Xvw, Ypx) 방식: 모바일은 원래 vw 그대로, PC는 480px 기준으로 캡
+   → 모바일(428px): min(5vw, 24px) = 21.4px  (원래와 동일!)
+   → PC(1920px):   min(5vw, 24px) = 24px     (캡 적용!)
+══════════════════════════════════════════════════════ */
+select, input[type="number"], input[type="text"] {
+  width: 100%;
+  background: var(--s1);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  border-radius: 14px;
+  padding: min(5vw, 24px) min(5vw, 24px);
+  font-family: var(--sans);
+  font-size: max(1rem, 18px);
+  outline: none;
+  transition: border-color .15s;
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: min(14vw, 67px);
+}
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%238890aa' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right min(4.5vw, 22px) center;
+  padding-right: min(10vw, 48px);
+  cursor: pointer;
+}
+select:focus, input:focus { border-color: var(--blue); }
+
+/* ══ 계산기 패널 ══════════════════════════════════════════ */
+
+/* 타입 선택 (슬림) */
+.type-row-slim { margin-bottom: 10px; }
+.type-row-slim select {
+  padding: min(3.5vw, 17px) min(10vw, 48px) min(3.5vw, 17px) min(4vw, 19px);
+  min-height: min(11vw, 53px);
+}
+
+/* 계산기 디스플레이 - 컴팩트 */
+.calc-display {
+  background: var(--s1);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  margin-bottom: 10px;
+  padding: min(3.5vw, 17px) min(4.5vw, 22px);
+  overflow: hidden;
+}
+.display-formula {
+  font-family: var(--mono);
+  font-size: clamp(13px, 3.5vw, 17px);
+  color: var(--sub);
+  min-height: min(5vw, 24px);
+  line-height: 1.4;
+  word-break: break-all;
+  margin-bottom: min(1.5vw, 7px);
+}
+.display-value {
+  font-family: var(--mono);
+  font-size: clamp(38px, 10vw, 54px);
+  font-weight: 700;
+  color: var(--text);
+  text-align: right;
+  line-height: 1.1;
+  transition: transform .12s;
+}
+.display-value.confirmed { color: var(--green); }
+.display-value.neg { color: var(--red); }
+.display-value.bump { transform: scale(1.05); }
+
+/* 섹션 라벨 (슬림) */
+.sec-label-slim {
+  font-size: clamp(13px, 3.5vw, 17px);
+  color: var(--sub);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: min(2vw, 10px);
+  font-weight: 600;
+}
+
+/* 프리셋 버튼 그리드 */
+.preset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: min(2.5vw, 12px);
+  margin-bottom: 10px;
+}
+.preset-btn {
+  width: 100%;
+  background: var(--s1);
+  border: 1.5px solid var(--border);
+  border-radius: min(3.5vw, 17px);
+  color: var(--text);
+  padding: min(4.5vw, 22px) min(3.5vw, 17px);
+  cursor: pointer;
+  text-align: left;
+  transition: all .2s ease;
+  font-family: var(--sans);
+  min-height: min(min(22vw, 106px), 11vh);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  -webkit-tap-highlight-color: transparent;
+}
+.preset-btn:active:not(:disabled) {
+  transform: scale(.96);
+  background: var(--blue-lo);
+  border-color: var(--blue);
+}
+.preset-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.preset-btn .lbl {
+  font-size: clamp(17px, 5.5vw, 24px);
+  font-weight: 700;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+.preset-btn .val {
+  font-family: var(--mono);
+  font-size: clamp(16px, 5.2vw, 22px);
+  margin-top: min(1.5vw, 7px);
+  font-weight: 700;
+}
+.preset-btn .val.p { color: var(--green); }
+.preset-btn .val.n { color: var(--red); }
+.empty-msg {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 30px 0;
+  color: var(--sub);
+  font-size: .9rem;
+  line-height: 2;
+}
+
+/* 숫자 키패드 */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: min(2.5vw, 12px);
+  margin-bottom: 5px;
+}
+.key-num, .key-fn, .key-confirm {
+  background: var(--s1);
+  border: 1.5px solid var(--border);
+  border-radius: min(3vw, 14px);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: clamp(24px, 7vw, 32px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s ease;
+  -webkit-tap-highlight-color: transparent;
+  min-height: min(min(17vw, 82px), 8.5vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.key-zero {
+  grid-column: span 3;
+}
+.key-fn {
+  background: var(--s2);
+  color: var(--sub);
+  font-size: clamp(20px, 6vw, 28px);
+}
+.key-reset {
+  background: var(--red-lo);
+  border-color: var(--red);
+  color: var(--red);
+  font-size: clamp(16px, 4.8vw, 22px);
+  font-family: var(--sans);
+  font-weight: 700;
+}
+.key-reset:active {
+  background: var(--red);
+  color: #fff;
+  transform: scale(.95);
+}
+.key-confirm {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+  grid-row: span 2;
+  font-size: clamp(18px, 5vw, 24px);
+}
+.key-num:active, .key-fn:active {
+  transform: scale(.95);
+  background: var(--s2);
+}
+.key-confirm:active {
+  transform: scale(.95);
+  opacity: .85;
+}
+
+/* 타입 선택 (기존 설정용) */
+.type-row { margin-bottom: 12px; }
+
+/* 결과 박스 */
+.result-box {
+  background: var(--s1);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.formula-bar {
+  padding: min(3.5vw, 17px) min(4.5vw, 22px);
+  font-family: var(--mono);
+  font-size: clamp(17px, 4.8vw, 24px);
+  color: var(--sub);
+  border-bottom: 1px solid var(--border);
+  min-height: min(12vw, 58px);
+  line-height: 1.6;
+  word-break: break-all;
+  background: var(--bg);
+}
+.f-base  { color: var(--text); }
+.f-plus  { color: var(--green); }
+.f-minus { color: var(--red); }
+.f-eq    { color: var(--sub); }
+.result-main {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: min(4.5vw, 22px) min(5vw, 24px);
+}
+.result-label { font-size: clamp(16px, 4.2vw, 22px); color: var(--sub); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 6px; }
+.result-value { font-family: var(--mono); font-size: clamp(48px, 14vw, 72px); font-weight: 700; color: var(--green); line-height: 1; transition: transform .12s; }
+.result-value.neg { color: var(--red); }
+.result-value.bump { transform: scale(1.07); }
+.reset-btn {
+  background: var(--s2); border: 1.5px solid var(--border);
+  border-radius: 14px; color: var(--sub);
+  padding: min(4vw, 19px) min(5vw, 24px);
+  font-size: clamp(16px, 4.5vw, 22px);
+  font-family: var(--sans); cursor: pointer;
+  transition: all .2s ease; white-space: nowrap;
+}
+.reset-btn:active { transform: scale(.96); background: var(--s3); }
+
+.sec-label { font-size: clamp(16px, 4.2vw, 21px); color: var(--sub); text-transform: uppercase; letter-spacing: .08em; margin-bottom: min(3vw, 14px); }
+.btn-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: min(3vw, 14px); }
+.p-btn { display: none; }
+
+/* ══ 설정 패널 ════════════════════════════════════════════ */
+.card {
+  background: var(--s1);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: min(5vw, 24px);
+  margin-bottom: 14px;
+}
+.card-title {
+  font-size: clamp(20px, 5.8vw, 26px);
+  font-weight: 700;
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.badge {
+  font-family: var(--mono); font-size: .72rem;
+  background: var(--s3); border: 1px solid var(--border);
+  border-radius: 6px; padding: 3px 9px; color: var(--sub);
+}
+
+/* 추가 행 */
+.add-row { display: flex; gap: min(2.5vw, 12px); margin-bottom: 14px; }
+.add-row input { flex: 1; }
+
+.btn-add {
+  background: var(--blue);
+  border: none; color: #fff;
+  border-radius: 14px;
+  padding: min(5vw, 24px) min(6vw, 29px);
+  font-family: var(--sans);
+  font-size: clamp(19px, 5.5vw, 26px);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity .15s;
+}
+.btn-add:active  { opacity: .75; transform: scale(.96); }
+.btn-add:disabled { opacity: .4; cursor: not-allowed; }
+
+/* 전체 너비 버튼 */
+.btn-add-full {
+  width: 100%;
+  background: var(--blue);
+  border: none; color: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s;
+  margin-top: 4px;
+}
+.btn-add-full:active  { opacity: .75; }
+.btn-add-full:disabled { opacity: .4; cursor: not-allowed; }
+
+/* 타입 태그 */
+.tag-list { display: flex; flex-wrap: wrap; gap: 10px; min-height: 28px; }
+.tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--s2); border: 1.5px solid var(--border);
+  border-radius: 24px; padding: min(3vw, 14px) min(3vw, 14px) min(3vw, 14px) min(5vw, 24px);
+  font-size: clamp(18px, 5vw, 24px);
+}
+.tag-x {
+  background: none; border: none;
+  color: var(--sub); cursor: pointer;
+  font-size: clamp(16px, 4.5vw, 22px); padding: 2px 5px;
+  transition: color .15s; line-height: 1;
+  border-radius: 50%;
+}
+.tag-x:active { color: var(--red); }
+
+/* 버튼 추가 폼 */
+.btn-form { display: flex; flex-direction: column; gap: min(2.5vw, 12px); margin-bottom: 12px; }
+.btn-form-row { display: flex; gap: min(2.5vw, 12px); }
+.btn-form-row input:first-child { flex: 1; }
+.btn-form-row input[type="number"] {
+  width: min(28vw, 134px); flex-shrink: 0;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: max(1rem, 16px);
+}
+.hint { font-size: 1rem; color: var(--sub); margin-bottom: 14px; }
+
+/* 버튼 목록 */
+.btn-list { display: flex; flex-direction: column; gap: min(2.5vw, 12px); }
+.btn-row {
+  display: flex; align-items: center; gap: min(2.5vw, 12px);
+  background: var(--s2); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: min(5vw, 24px);
+  transition: border-color .15s;
+}
+.btn-row.editing { border-color: var(--blue); background: var(--blue-lo); }
+.btn-row-lbl { flex: 1; font-size: clamp(19px, 5.5vw, 25px); font-weight: 700; }
+.btn-row-val { font-family: var(--mono); font-size: clamp(18px, 5vw, 24px); min-width: min(14vw, 67px); text-align: right; font-weight: 700; }
+.btn-row-val.p { color: var(--green); }
+.btn-row-val.n { color: var(--red); }
+.btn-row-actions { display: flex; gap: min(2vw, 10px); }
+
+.sm-btn {
+  background: none; border: 1.5px solid var(--border);
+  border-radius: 10px; color: var(--sub);
+  padding: min(3vw, 14px) min(4vw, 19px);
+  font-size: clamp(16px, 4.5vw, 21px);
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+  min-height: min(12vw, 58px);
+}
+.sm-btn:active { transform: scale(.92); }
+.sm-btn.del:active { background: var(--red-lo); border-color: var(--red); color: var(--red); }
+.sm-btn.save-e { background: var(--blue); border-color: var(--blue); color: #fff; }
+.sm-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+.inline-edit { display: flex; gap: min(2vw, 10px); flex: 1; flex-wrap: wrap; }
+.inline-edit input {
+  flex: 1; min-width: 80px;
+  padding: min(3.5vw, 17px) min(4vw, 19px);
+  font-size: max(1rem, 20px);
+  border-radius: 10px;
+}
+.inline-edit input[type="number"] {
+  max-width: min(26vw, 125px); text-align: right; font-family: var(--mono);
+}
+
+/* ══ 로딩 오버레이 ═══════════════════════════════════════ */
+.overlay {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 20px; z-index: 200; transition: opacity .35s;
+}
+.overlay.fade { opacity: 0; pointer-events: none; }
+.ov-logo { font-family: var(--mono); font-size: 1.2rem; font-weight: 700; color: var(--blue); }
+.ov-msg { color: var(--sub); font-size: .85rem; text-align: center; line-height: 1.8; }
+.spin {
+  width: 32px; height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: rot .65s linear infinite;
+}
+@keyframes rot { to { transform: rotate(360deg); } }
+
+/* ══ 토스트 ═══════════════════════════════════════════════ */
+#toast-wrap {
+  position: fixed; bottom: 28px;
+  left: 50%; transform: translateX(-50%);
+  z-index: 999;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  pointer-events: none;
+  width: 90%;
+}
+.toast {
+  background: var(--s2); border: 1.5px solid var(--border);
+  border-radius: 24px; padding: 13px 24px;
+  font-size: .9rem; text-align: center;
+  animation: tin .22s ease, tout .3s ease 1.7s forwards;
+}
+.toast.err { border-color: var(--red); color: var(--red); }
+@keyframes tin  { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+@keyframes tout { to { opacity:0; } }
+</style>
+</head>
+<body>
+
+<!-- 로딩 오버레이 -->
+<div class="overlay" id="ov">
+  <div class="ov-logo">PRESET/CALC</div>
+  <div class="spin"></div>
+  <div class="ov-msg">데이터 불러오는 중...<br><small>첫 실행 시 드라이브에 DB를 자동 생성합니다</small></div>
+</div>
+
+<div class="app">
+
+  <!-- 헤더 -->
+  <header class="hd">
+    <div class="logo">PRESET<span>/CALC</span></div>
+    <a class="db-btn" id="dbBtn" href="#" target="_blank">📊 내 시트</a>
+  </header>
+
+  <!-- 상단 탭 -->
+  <div class="tabs">
+    <button class="tab on" id="t-calc"     onclick="goTab('calc')">🧮 계산기</button>
+    <button class="tab"    id="t-settings" onclick="goTab('settings')">⚙️ 설정</button>
+  </div>
+
+  <!-- ══ 계산기 패널 ══════════════════════════════════════ -->
+  <div class="panel on" id="p-calc">
+
+    <!-- 타입 선택 (슬림) -->
+    <div class="type-row-slim">
+      <select id="typeSelect" onchange="onTypeChange()"></select>
+    </div>
+
+    <!-- 디스플레이 -->
+    <div class="calc-display">
+      <div class="display-formula" id="formulaBar">
+        <span class="f-eq">숫자를 입력하세요</span>
+      </div>
+      <div class="display-value" id="displayVal">0</div>
+    </div>
+
+    <!-- 프리셋 버튼 -->
+    <div class="sec-label-slim">프리셋 버튼</div>
+    <div class="preset-grid" id="btnGrid">
+      <div style="grid-column:1/-1;text-align:center;padding:20px 0;">
+        <div class="spin" style="margin:0 auto 8px;"></div>
+        <div style="color:var(--sub);font-size:.85rem">불러오는 중...</div>
+      </div>
+    </div>
+
+    <!-- 숫자 키패드 -->
+    <div class="sec-label-slim">숫자 입력</div>
+    <div class="keypad">
+      <button class="key-num" onclick="inputNum('7')">7</button>
+      <button class="key-num" onclick="inputNum('8')">8</button>
+      <button class="key-num" onclick="inputNum('9')">9</button>
+      <button class="key-fn key-reset" onclick="resetAll()">리셋</button>
+      
+      <button class="key-num" onclick="inputNum('4')">4</button>
+      <button class="key-num" onclick="inputNum('5')">5</button>
+      <button class="key-num" onclick="inputNum('6')">6</button>
+      <button class="key-fn" onclick="backspace()">←</button>
+      
+      <button class="key-num" onclick="inputNum('1')">1</button>
+      <button class="key-num" onclick="inputNum('2')">2</button>
+      <button class="key-num" onclick="inputNum('3')">3</button>
+      <button class="key-confirm" onclick="confirmBase()" id="confirmBtn">확정</button>
+      
+      <button class="key-num key-zero" onclick="inputNum('0')">0</button>
+    </div>
+
+  </div>
+
+  <!-- ══ 설정 패널 ══════════════════════════════════════ -->
+  <div class="panel" id="p-settings">
+
+    <!-- 타입 관리 -->
+    <div class="card">
+      <div class="card-title">
+        📂 타입 관리
+        <span class="badge" id="typeCnt">0개</span>
+      </div>
+      <div class="add-row">
+        <input type="text" id="newTypeName" placeholder="새 타입 이름"
+               onkeydown="if(event.key==='Enter') addType()">
+        <button class="btn-add" id="addTypeBtn" onclick="addType()">추가</button>
+      </div>
+      <div class="tag-list" id="typeTagList"></div>
+    </div>
+
+    <!-- 버튼 관리 -->
+    <div class="card">
+      <div class="card-title">🎛️ 버튼 관리</div>
+      <div style="margin-bottom:14px;">
+        <select id="settingTypeSelect" onchange="renderSettingBtnList()" style="width:100%"></select>
+      </div>
+      <div class="btn-form">
+        <div class="btn-form-row">
+          <input type="text"   id="newBtnLabel" placeholder="버튼 이름"
+                 onkeydown="if(event.key==='Enter') addButton()">
+          <input type="number" id="newBtnValue" placeholder="값"
+                 inputmode="numeric"
+                 onkeydown="if(event.key==='Enter') addButton()">
+        </div>
+        <button class="btn-add-full" id="addBtnBtn" onclick="addButton()">
+          + 버튼 추가
+        </button>
+      </div>
+      <div class="hint">※ 양수(+) / 음수(-) 모두 가능합니다</div>
+      <div class="btn-list" id="settingBtnList"></div>
+    </div>
+
+  </div>
+</div><!-- /.app -->
+
+<div id="toast-wrap"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   GAS iframe 모바일 스케일 보정
+   window.innerWidth 가 실제 폰 너비 → 그에 맞게 html font-size 재계산
+   (meta viewport 가 iframe 안에서 무시될 때 대비)
+══════════════════════════════════════════════════════════ */
+(function scaleForMobile() {
+  const w = window.innerWidth;
+  // 기준: 390px (iPhone 14) = 16px
+  // 그보다 크면 비례해서 키움, 최대 22px
+  // 390px 기준 → 20px (기존 16px에서 25% 업)
+  const base = Math.min(Math.max(w / 390 * 20, 20), 26);
+  document.documentElement.style.fontSize = base + 'px';
+
+  window.addEventListener('resize', () => {
+    const nw = window.innerWidth;
+    const nb = Math.min(Math.max(nw / 390 * 20, 20), 26);
+    document.documentElement.style.fontSize = nb + 'px';
+  });
+})();
+
+/* ══ 상태 ════════════════════════════════════════════════ */
+let state      = { types: [], buttons: {}, dbUrl: '#' };
+let btnClicks  = [];
+let editingBtn = null;
+let inputBuffer = '0';  // 키패드 입력 버퍼
+let baseValue   = null; // 확정된 기본값
+let isConfirmed = false; // 기본값 확정 여부
+
+/* ══ GAS 헬퍼 ════════════════════════════════════════════ */
+function gas(fn, ...args) {
+  return new Promise((res, rej) =>
+    google.script.run
+      .withSuccessHandler(res)
+      .withFailureHandler(e => rej(new Error(e.message || String(e))))
+      [fn](...args)
+  );
+}
+
+/* ══ 초기화 ══════════════════════════════════════════════ */
+window.onload = async () => {
+  try {
+    const data    = await gas('getInitialData');
+    state.types   = data.types   || [];
+    state.buttons = data.buttons || {};
+    state.dbUrl   = data.url     || '#';
+    document.getElementById('dbBtn').href = state.dbUrl;
+    renderTypeSelects();
+    renderCalcBtns();
+  } catch (err) {
+    toast('초기화 실패: ' + err.message, true);
+  } finally {
+    const ov = document.getElementById('ov');
+    ov.classList.add('fade');
+    setTimeout(() => ov.remove(), 400);
+  }
+};
+
+/* ══ 탭 전환 ═════════════════════════════════════════════ */
+function goTab(name) {
+  ['calc', 'settings'].forEach(t => {
+    document.getElementById('p-' + t).classList.toggle('on', t === name);
+    document.getElementById('t-' + t).classList.toggle('on', t === name);
+  });
+  if (name === 'settings') renderSettingsUI();
+}
+
+/* ══ 타입 셀렉트 ═════════════════════════════════════════ */
+function renderTypeSelects() {
+  const opts = state.types.length
+    ? state.types.map(t => `<option value="${e(t)}">${e(t)}</option>`).join('')
+    : '<option value="">— 설정에서 타입을 추가하세요 —</option>';
+  document.getElementById('typeSelect').innerHTML        = opts;
+  document.getElementById('settingTypeSelect').innerHTML = opts;
+}
+
+/* ══ 계산기 버튼 ═════════════════════════════════════════ */
+function onTypeChange() { resetCalc(false); renderCalcBtns(); }
+
+function renderCalcBtns() {
+  const type = document.getElementById('typeSelect').value;
+  const grid = document.getElementById('btnGrid');
+  const btns = state.buttons[type] || [];
+  if (!btns.length) {
+    grid.innerHTML = `<p class="empty-msg">버튼이 없습니다.<br>⚙️ 설정 탭에서 추가해보세요.</p>`;
+    return;
+  }
+  
+  grid.innerHTML = btns.map((b, i) => {
+    const sign = b.value >= 0 ? '+' : '';
+    const cls  = b.value >= 0 ? 'p' : 'n';
+    return `<button class="preset-btn" data-value="${b.value}" data-label="${e(b.label)}">
+              <span class="lbl">${e(b.label)}</span>
+              <span class="val ${cls}">${sign}${b.value.toLocaleString()}</span>
+            </button>`;
+  }).join('');
+
+  updateBtnState();
+
+  // 구글 계산기처럼 자연스러운 터치 반응
+  grid.querySelectorAll('.preset-btn').forEach(btn => {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchMoved = false;
+    const MOVE_THRESHOLD = 10;
+    
+    btn.addEventListener('touchstart', function(ev) {
+      if (this.disabled) return;
+      const touch = ev.touches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+      touchMoved = false;
+    }, { passive: true });
+    
+    btn.addEventListener('touchmove', function(ev) {
+      if (this.disabled) return;
+      const touch = ev.touches[0];
+      const moveX = Math.abs(touch.clientX - touchStartX);
+      const moveY = Math.abs(touch.clientY - touchStartY);
+      
+      if (moveX > MOVE_THRESHOLD || moveY > MOVE_THRESHOLD) {
+        touchMoved = true;
+      }
+    }, { passive: true });
+    
+    btn.addEventListener('touchend', function(ev) {
+      if (this.disabled || touchMoved) {
+        touchMoved = false;
+        return;
+      }
+      ev.preventDefault();
+      const v = parseFloat(this.dataset.value);
+      const l = this.dataset.label;
+      clickPreset(v, l);
+      touchMoved = false;
+    }, { passive: false });
+    
+    btn.addEventListener('touchcancel', function() {
+      touchMoved = false;
+    }, { passive: true });
+
+    // PC 클릭도 유지
+    btn.addEventListener('click', function(ev) {
+      if (this.disabled) return;
+      const v = parseFloat(this.dataset.value);
+      const l = this.dataset.label;
+      clickPreset(v, l);
+    });
+  });
+}
+
+/* ══ 키패드 입력 ═════════════════════════════════════════ */
+function inputNum(n) {
+  if (isConfirmed) {
+    // 확정 후 새로 입력 시작
+    inputBuffer = n;
+    isConfirmed = false;
+    baseValue = null;
+  } else {
+    if (inputBuffer === '0') {
+      inputBuffer = n;
+    } else {
+      inputBuffer += n;
+    }
+  }
+  updateDisplay();
+}
+
+function backspace() {
+  if (isConfirmed) return;
+  if (inputBuffer.length > 1) {
+    inputBuffer = inputBuffer.slice(0, -1);
+  } else {
+    inputBuffer = '0';
+  }
+  updateDisplay();
+}
+
+function clearInput() {
+  inputBuffer = '0';
+  isConfirmed = false;
+  baseValue = null;
+  updateDisplay();
+  updateBtnState();
+}
+
+function resetAll() {
+  btnClicks  = [];
+  inputBuffer = '0';
+  baseValue   = null;
+  isConfirmed = false;
+  document.getElementById('formulaBar').innerHTML = '<span class="f-eq">숫자를 입력하고 확정하세요</span>';
+  updateDisplay();
+  updateBtnState();
+}
+
+function confirmBase() {
+  const num = parseFloat(inputBuffer);
+  if (isNaN(num)) {
+    toast('올바른 숫자를 입력하세요', true);
+    return;
+  }
+  baseValue = num;
+  isConfirmed = true;
+  updateDisplay();
+  updateBtnState();
+  
+  // 확정 애니메이션
+  const dv = document.getElementById('displayVal');
+  dv.classList.add('confirmed', 'bump');
+  setTimeout(() => dv.classList.remove('bump'), 150);
+}
+
+function updateDisplay() {
+  const dv = document.getElementById('displayVal');
+  dv.textContent = parseFloat(inputBuffer).toLocaleString();
+  if (isConfirmed) {
+    dv.classList.add('confirmed');
+  } else {
+    dv.classList.remove('confirmed');
+  }
+}
+
+/* ══ 연산: 결과 = 기본값 + Σ(버튼 클릭값) ══════════════ */
+function clickPreset(value, label) {
+  if (!isConfirmed || baseValue === null) return;
+  
+  btnClicks.push({ label, value });
+  updateResult();
+  
+  const dv = document.getElementById('displayVal');
+  dv.classList.remove('bump');
+  void dv.offsetWidth;
+  dv.classList.add('bump');
+  setTimeout(() => dv.classList.remove('bump'), 150);
+}
+
+function updateResult() {
+  const bar = document.getElementById('formulaBar');
+  const dv  = document.getElementById('displayVal');
+  
+  if (!isConfirmed || baseValue === null) {
+    bar.innerHTML = '<span class="f-eq">숫자를 입력하고 확정하세요</span>';
+    return;
+  }
+
+  const sumBtn = btnClicks.reduce((a, c) => a + c.value, 0);
+  const result = baseValue + sumBtn;
+
+  dv.textContent = result.toLocaleString();
+  dv.className = 'display-value confirmed' + (result < 0 ? ' neg' : '');
+
+  if (!btnClicks.length) {
+    bar.innerHTML = `<span class="f-base">${baseValue.toLocaleString()}</span>`;
+    return;
+  }
+  
+  let html = `<span class="f-base">${baseValue.toLocaleString()}</span>`;
+  btnClicks.forEach(c => {
+    const cls  = c.value >= 0 ? 'f-plus' : 'f-minus';
+    const sign = c.value >= 0 ? ' + ' : ' − ';
+    html += `<span class="f-eq">${sign}</span><span class="${cls}">${Math.abs(c.value).toLocaleString()}</span>`;
+  });
+  html += `<span class="f-eq"> = ${result.toLocaleString()}</span>`;
+  bar.innerHTML = html;
+}
+
+// 확정 전에는 프리셋 버튼 비활성화
+function updateBtnState() {
+  const hasBase = isConfirmed && baseValue !== null;
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.disabled = !hasBase;
+  });
+}
+
+function resetCalc(clearBase = true) {
+  btnClicks = [];
+  if (clearBase) {
+    inputBuffer = '0';
+    baseValue = null;
+    isConfirmed = false;
+    updateDisplay();
+  }
+  updateResult();
+  updateBtnState();
+}
+
+/* ══ 설정: 타입 ══════════════════════════════════════════ */
+function renderSettingsUI() {
+  document.getElementById('typeCnt').textContent = state.types.length + '개';
+  const list = document.getElementById('typeTagList');
+  list.innerHTML = state.types.length
+    ? state.types.map(t => `
+        <span class="tag">${e(t)}
+          <button class="tag-x" onclick="deleteType('${e(t)}')" title="삭제">✕</button>
+        </span>`).join('')
+    : '<span style="color:var(--sub);font-size:.9rem">아직 타입이 없습니다.</span>';
+  renderTypeSelects();
+  renderSettingBtnList();
+}
+
+async function addType() {
+  const inp  = document.getElementById('newTypeName');
+  const btn  = document.getElementById('addTypeBtn');
+  const name = inp.value.trim();
+  if (!name) { toast('이름을 입력하세요', true); return; }
+  btn.disabled = true;
+  try {
+    state.types = await gas('addType', name);
+    if (!state.buttons[name]) state.buttons[name] = [];
+    inp.value = '';
+    renderSettingsUI();
+    toast(`'${name}' 추가됨`);
+  } catch (err) { toast(err.message, true); }
+  finally { btn.disabled = false; }
+}
+
+async function deleteType(name) {
+  if (!confirm(`'${name}' 타입과 버튼을 모두 삭제합니까?`)) return;
+  try {
+    state.types = await gas('deleteType', name);
+    delete state.buttons[name];
+    renderTypeSelects(); renderCalcBtns(); renderSettingsUI();
+    toast(`'${name}' 삭제됨`);
+  } catch (err) { toast(err.message, true); }
+}
+
+/* ══ 설정: 버튼 ══════════════════════════════════════════ */
+function renderSettingBtnList() {
+  const type = document.getElementById('settingTypeSelect').value;
+  const list = document.getElementById('settingBtnList');
+  const btns = state.buttons[type] || [];
+  if (!type) { list.innerHTML = ''; return; }
+  if (!btns.length) {
+    list.innerHTML = '<p style="color:var(--sub);font-size:.9rem;text-align:center;padding:14px 0">버튼이 없습니다.</p>';
+    return;
+  }
+  list.innerHTML = btns.map((b, i) => {
+    const sign  = b.value >= 0 ? '+' : '';
+    const cls   = b.value >= 0 ? 'p' : 'n';
+    const isEdt = editingBtn === i;
+    return `
+    <div class="btn-row ${isEdt ? 'editing' : ''}">
+      ${isEdt ? `
+        <div class="inline-edit">
+          <input type="text"   id="el-${i}" value="${e(b.label)}" placeholder="이름">
+          <input type="number" id="ev-${i}" value="${b.value}"    placeholder="값" inputmode="numeric">
+        </div>
+        <div class="btn-row-actions">
+          <button class="sm-btn save-e" onclick="saveEdit('${e(type)}',${i})">저장</button>
+          <button class="sm-btn"        onclick="cancelEdit()">취소</button>
+        </div>
+      ` : `
+        <span class="btn-row-lbl">${e(b.label)}</span>
+        <span class="btn-row-val ${cls}">${sign}${b.value.toLocaleString()}</span>
+        <div class="btn-row-actions">
+          <button class="sm-btn"     onclick="startEdit(${i})">수정</button>
+          <button class="sm-btn del" onclick="deleteButton('${e(type)}',${i})">삭제</button>
+        </div>
+      `}
+    </div>`;
+  }).join('');
+}
+
+async function addButton() {
+  const type  = document.getElementById('settingTypeSelect').value;
+  const label = document.getElementById('newBtnLabel').value.trim();
+  const value = parseFloat(document.getElementById('newBtnValue').value);
+  const btn   = document.getElementById('addBtnBtn');
+  if (!type)        { toast('타입을 선택하세요', true);     return; }
+  if (!label)       { toast('버튼 이름을 입력하세요', true); return; }
+  if (isNaN(value)) { toast('값을 입력하세요', true);       return; }
+  btn.disabled = true;
+  try {
+    state.buttons[type] = await gas('addButton', type, label, value);
+    document.getElementById('newBtnLabel').value = '';
+    document.getElementById('newBtnValue').value = '';
+    renderSettingBtnList();
+    renderCalcBtns();
+    toast(`'${label}' 추가됨`);
+  } catch (err) { toast(err.message, true); }
+  finally { btn.disabled = false; }
+}
+
+function startEdit(idx)  { editingBtn = idx;  renderSettingBtnList(); }
+function cancelEdit()    { editingBtn = null; renderSettingBtnList(); }
+
+async function saveEdit(type, idx) {
+  const newLabel = document.getElementById(`el-${idx}`).value.trim();
+  const newValue = parseFloat(document.getElementById(`ev-${idx}`).value);
+  const oldLabel = state.buttons[type][idx].label;
+  if (!newLabel)       { toast('이름을 입력하세요', true); return; }
+  if (isNaN(newValue)) { toast('값을 입력하세요', true);   return; }
+  try {
+    state.buttons[type] = await gas('updateButton', type, oldLabel, newLabel, newValue);
+    editingBtn = null;
+    renderSettingBtnList(); renderCalcBtns();
+    toast('수정 완료');
+  } catch (err) { toast(err.message, true); }
+}
+
+async function deleteButton(type, idx) {
+  const label = state.buttons[type][idx].label;
+  if (!confirm(`'${label}' 삭제합니까?`)) return;
+  try {
+    state.buttons[type] = await gas('deleteButton', type, label);
+    renderSettingBtnList(); renderCalcBtns();
+    toast(`'${label}' 삭제됨`);
+  } catch (err) { toast(err.message, true); }
+}
+
+/* ══ 유틸 ════════════════════════════════════════════════ */
+function e(s) {
+  return String(s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function toast(msg, isErr = false) {
+  const w = document.getElementById('toast-wrap');
+  const t = document.createElement('div');
+  t.className   = 'toast' + (isErr ? ' err' : '');
+  t.textContent = msg;
+  w.appendChild(t);
+  setTimeout(() => t.remove(), 2100);
+}
+</script>
+</body>
+</html>

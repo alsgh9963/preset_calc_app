@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 이하 백업 규칙 -->
+<full-backup-content>
+    <include domain="database" path="preset_calc_db"/>
+    <include domain="database" path="preset_calc_db-shm"/>
+    <include domain="database" path="preset_calc_db-wal"/>
+</full-backup-content>

@@ -1,0 +1,421 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:2:1-31:12
+INJECTED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:2:1-31:12
+INJECTED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:2:1-31:12
+INJECTED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:2:1-31:12
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /home/minho/.gradle/caches/transforms-3/8a9ccafa58d03458663900aa61686c15/transformed/appcompat-resources-1.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.appcompat:appcompat:1.6.1] /home/minho/.gradle/caches/transforms-3/e00875346423b80c06e560cc756d27b0/transformed/appcompat-1.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] /home/minho/.gradle/caches/transforms-3/035d36fdc79d8d56ef81d1c56d6be8ea/transformed/drawerlayout-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.fragment:fragment:1.3.6] /home/minho/.gradle/caches/transforms-3/8cb34bb882d2294930068f057582faf4/transformed/fragment-1.3.6/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.compose.material3:material3-android:1.2.0] /home/minho/.gradle/caches/transforms-3/4d3e47019ae612a60c31fc14bca73cdd/transformed/material3-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /home/minho/.gradle/caches/transforms-3/2563d7c02120ec0e4d120c41b97c9d0e/transformed/savedstate-ktx-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] /home/minho/.gradle/caches/transforms-3/ff07389d91ad61fe15e19a39234f4bb2/transformed/savedstate-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.loader:loader:1.0.0] /home/minho/.gradle/caches/transforms-3/d8344189e204f7004760f19ef7b8e7e6/transformed/loader-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.material:material-icons-core-android:1.6.1] /home/minho/.gradle/caches/transforms-3/0d2a9f7e09105a683b674af15383119e/transformed/material-icons-core-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-extended-android:1.6.1] /home/minho/.gradle/caches/transforms-3/11a16147c3d9656fa1372cf9b6488ecc/transformed/material-icons-extended-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-ripple-android:1.6.1] /home/minho/.gradle/caches/transforms-3/e5a5176189b79fab836394d8907b5cba/transformed/material-ripple-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-core-android:1.6.1] /home/minho/.gradle/caches/transforms-3/dec0e3daa6cb43121897f8602f8d7388/transformed/animation-core-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-android:1.6.1] /home/minho/.gradle/caches/transforms-3/a9e740b8fd4fd59ca3a208b3aa353f1a/transformed/animation-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.6.1] /home/minho/.gradle/caches/transforms-3/4481d6f15fa1344d77644a05e51969c8/transformed/foundation-layout-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-android:1.6.1] /home/minho/.gradle/caches/transforms-3/964c5f9b4f44a65bc5e54207207b39b9/transformed/foundation-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-unit-android:1.6.1] /home/minho/.gradle/caches/transforms-3/900ed0201abda58589b64549aa15b322/transformed/ui-unit-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-geometry-android:1.6.1] /home/minho/.gradle/caches/transforms-3/922b6335530d4ee9897fded8f35edee7/transformed/ui-geometry-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-util-android:1.6.1] /home/minho/.gradle/caches/transforms-3/77053d6694ab7067269dec647ca93bd2/transformed/ui-util-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-graphics-android:1.6.1] /home/minho/.gradle/caches/transforms-3/6446bb6e3a0f32a6dbd6953856db35bb/transformed/ui-graphics-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-text-android:1.6.1] /home/minho/.gradle/caches/transforms-3/28be6ce508503cb1ba98de92a5bf2d20/transformed/ui-text-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2-views-helper:1.3.0] /home/minho/.gradle/caches/transforms-3/b52f3ca15aeb8706f0dd01ade598792e/transformed/emoji2-views-helper-1.3.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.3.0] /home/minho/.gradle/caches/transforms-3/c59b412f9398d8c879c9d4f81d8871da/transformed/emoji2-1.3.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/minho/.gradle/caches/transforms-3/197e50ec049d2deac5c463a45e23d1b3/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0] /home/minho/.gradle/caches/transforms-3/ccc6b354f52e45fd754b1230d039317b/transformed/lifecycle-livedata-core-ktx-2.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.7.0] /home/minho/.gradle/caches/transforms-3/36edad7d70a375f5dec153d8d10e5605/transformed/lifecycle-livedata-2.7.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.7.0] /home/minho/.gradle/caches/transforms-3/7ca6d3c89af2f80acc0d59f49b31195f/transformed/lifecycle-livedata-core-2.7.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.7.0] /home/minho/.gradle/caches/transforms-3/9a39911961de1a40cadcb68fbc81990d/transformed/lifecycle-runtime-ktx-2.7.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.7.0] /home/minho/.gradle/caches/transforms-3/1b0d6c967b73b92264a220a7efdea991/transformed/lifecycle-viewmodel-savedstate-2.7.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0] /home/minho/.gradle/caches/transforms-3/565cd28e3adff95a869663b489ad1d6b/transformed/lifecycle-viewmodel-ktx-2.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.7.0] /home/minho/.gradle/caches/transforms-3/a42eb4b47d4a6adb9e2ecf9d7bf6e67b/transformed/lifecycle-viewmodel-2.7.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.7.0] /home/minho/.gradle/caches/transforms-3/a0df5fa21ba4a66aa51ced72dc80d46c/transformed/lifecycle-runtime-2.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose:2.7.0] /home/minho/.gradle/caches/transforms-3/7047fa204fc7b5742aa9b2541a104bf9/transformed/lifecycle-runtime-compose-2.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0] /home/minho/.gradle/caches/transforms-3/6672f3c9898d8d3be81a0357c3739976/transformed/lifecycle-viewmodel-compose-2.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-android:1.6.1] /home/minho/.gradle/caches/transforms-3/53660c6bc60bb5abd8b2ab96ac001e40/transformed/ui-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-ktx:1.8.2] /home/minho/.gradle/caches/transforms-3/9eddd3e852ab4cbcda26accd1cc9890e/transformed/activity-ktx-1.8.2/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-compose:1.8.2] /home/minho/.gradle/caches/transforms-3/261c68a9979853851a914ada7411bf31/transformed/activity-compose-1.8.2/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity:1.8.2] /home/minho/.gradle/caches/transforms-3/6f9ca5f562cd4c3be9918eaacc88e24a/transformed/activity-1.8.2/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /home/minho/.gradle/caches/transforms-3/76a8a72954abe157185f0f89cccebe22/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /home/minho/.gradle/caches/transforms-3/c1a735e6907d0ed6b7fe4c67c3079903/transformed/vectordrawable-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] /home/minho/.gradle/caches/transforms-3/c56104e1f3fd02d0e6020bb0096e5593/transformed/viewpager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview:1.0.0] /home/minho/.gradle/caches/transforms-3/08f84408be1ed66a903cc8fd49868930/transformed/customview-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.autofill:autofill:1.0.0] /home/minho/.gradle/caches/transforms-3/b0730cffa693c99bdef302d5d85dc4ad/transformed/autofill-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/minho/.gradle/caches/transforms-3/5da156a307f671a1acd9cb1d725159eb/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.core:core-ktx:1.12.0] /home/minho/.gradle/caches/transforms-3/dd6eed51196249776d41f0ed53f68ad9/transformed/core-ktx-1.12.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.room:room-runtime:2.6.1] /home/minho/.gradle/caches/transforms-3/a25d58961d33d0e0930cfe6ac8840665/transformed/room-runtime-2.6.1/AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.room:room-ktx:2.6.1] /home/minho/.gradle/caches/transforms-3/47ce3c017d5ed778a9e73f5c752a4c0d/transformed/room-ktx-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] /home/minho/.gradle/caches/transforms-3/b76eca825591d8d92c9e25cff9507f3b/transformed/sqlite-framework-2.4.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.sqlite:sqlite:2.4.0] /home/minho/.gradle/caches/transforms-3/6aed3a26beeb24b3c26ef17bef14d1d9/transformed/sqlite-2.4.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.6.1] /home/minho/.gradle/caches/transforms-3/d5e211d087d4a54ca18dfe8ea87a36ef/transformed/runtime-saveable-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-android:1.6.1] /home/minho/.gradle/caches/transforms-3/f9beac430921d64e56a62f118a4f585b/transformed/runtime-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.0] /home/minho/.gradle/caches/transforms-3/c83f070e6c589fb8c6b34e2ea1cf94f6/transformed/annotation-experimental-1.4.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/minho/.gradle/caches/transforms-3/9e5d2639a6c12c2781d2d60a50e19a65/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /home/minho/.gradle/caches/transforms-3/79adc9f81a3e684b855d189fd8cc5c86/transformed/cursoradapter-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/minho/.gradle/caches/transforms-3/ef6c8f7b5eb085645c93478335689895/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/minho/.gradle/caches/transforms-3/762fd06f8e3adc0141093b1c828a5f05/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/minho/.gradle/caches/transforms-3/c7765aae699dbdacb9976e91b09509b8/transformed/startup-runtime-1.1.1/AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.0.0] /home/minho/.gradle/caches/transforms-3/0573a5d521b5c80cf9298ea1319c7f2b/transformed/tracing-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:17:1-56:12
+	package
+		INJECTED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:2:11-69
+uses-permission#android.permission.CAMERA
+ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:4:5-64
+MERGED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:22:5-65
+MERGED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:22:5-65
+	android:name
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:4:22-62
+uses-feature#android.hardware.camera
+ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:5:5-84
+MERGED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:25:5-27:36
+MERGED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:25:5-27:36
+	android:required
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:5:58-82
+	android:name
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:5:19-57
+application
+ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:7:5-29:19
+INJECTED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:7:5-29:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] /home/minho/.gradle/caches/transforms-3/c59b412f9398d8c879c9d4f81d8871da/transformed/emoji2-1.3.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] /home/minho/.gradle/caches/transforms-3/c59b412f9398d8c879c9d4f81d8871da/transformed/emoji2-1.3.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/minho/.gradle/caches/transforms-3/197e50ec049d2deac5c463a45e23d1b3/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/minho/.gradle/caches/transforms-3/197e50ec049d2deac5c463a45e23d1b3/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.room:room-runtime:2.6.1] /home/minho/.gradle/caches/transforms-3/a25d58961d33d0e0930cfe6ac8840665/transformed/room-runtime-2.6.1/AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.room:room-runtime:2.6.1] /home/minho/.gradle/caches/transforms-3/a25d58961d33d0e0930cfe6ac8840665/transformed/room-runtime-2.6.1/AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/minho/.gradle/caches/transforms-3/9e5d2639a6c12c2781d2d60a50e19a65/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/minho/.gradle/caches/transforms-3/9e5d2639a6c12c2781d2d60a50e19a65/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/minho/.gradle/caches/transforms-3/c7765aae699dbdacb9976e91b09509b8/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/minho/.gradle/caches/transforms-3/c7765aae699dbdacb9976e91b09509b8/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:46:5-54:19
+MERGED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:46:5-54:19
+	android:extractNativeLibs
+		INJECTED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:15:9-35
+	android:label
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:13:9-41
+	android:fullBackupContent
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:10:9-54
+	android:roundIcon
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:14:9-48
+	android:icon
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:12:9-43
+	android:allowBackup
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:9:9-35
+	android:theme
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:16:9-48
+	android:dataExtractionRules
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:11:9-65
+	android:name
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:8:9-28
+activity#com.presetcalc.app.MainActivity
+ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:18:9-27:20
+	android:screenOrientation
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:21:13-49
+	android:windowSoftInputMode
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:22:13-55
+	android:exported
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:20:13-36
+	android:name
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:19:13-41
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:23:13-26:29
+action#android.intent.action.MAIN
+ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:24:17-69
+	android:name
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:24:25-66
+category#android.intent.category.LAUNCHER
+ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:25:17-77
+	android:name
+		ADDED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml:25:27-74
+uses-sdk
+INJECTED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml
+INJECTED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /home/minho/.gradle/caches/transforms-3/8a9ccafa58d03458663900aa61686c15/transformed/appcompat-resources-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /home/minho/.gradle/caches/transforms-3/8a9ccafa58d03458663900aa61686c15/transformed/appcompat-resources-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat:1.6.1] /home/minho/.gradle/caches/transforms-3/e00875346423b80c06e560cc756d27b0/transformed/appcompat-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat:1.6.1] /home/minho/.gradle/caches/transforms-3/e00875346423b80c06e560cc756d27b0/transformed/appcompat-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] /home/minho/.gradle/caches/transforms-3/035d36fdc79d8d56ef81d1c56d6be8ea/transformed/drawerlayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] /home/minho/.gradle/caches/transforms-3/035d36fdc79d8d56ef81d1c56d6be8ea/transformed/drawerlayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.fragment:fragment:1.3.6] /home/minho/.gradle/caches/transforms-3/8cb34bb882d2294930068f057582faf4/transformed/fragment-1.3.6/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.3.6] /home/minho/.gradle/caches/transforms-3/8cb34bb882d2294930068f057582faf4/transformed/fragment-1.3.6/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.compose.material3:material3-android:1.2.0] /home/minho/.gradle/caches/transforms-3/4d3e47019ae612a60c31fc14bca73cdd/transformed/material3-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3-android:1.2.0] /home/minho/.gradle/caches/transforms-3/4d3e47019ae612a60c31fc14bca73cdd/transformed/material3-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /home/minho/.gradle/caches/transforms-3/2563d7c02120ec0e4d120c41b97c9d0e/transformed/savedstate-ktx-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /home/minho/.gradle/caches/transforms-3/2563d7c02120ec0e4d120c41b97c9d0e/transformed/savedstate-ktx-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /home/minho/.gradle/caches/transforms-3/ff07389d91ad61fe15e19a39234f4bb2/transformed/savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /home/minho/.gradle/caches/transforms-3/ff07389d91ad61fe15e19a39234f4bb2/transformed/savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /home/minho/.gradle/caches/transforms-3/d8344189e204f7004760f19ef7b8e7e6/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /home/minho/.gradle/caches/transforms-3/d8344189e204f7004760f19ef7b8e7e6/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.6.1] /home/minho/.gradle/caches/transforms-3/0d2a9f7e09105a683b674af15383119e/transformed/material-icons-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.6.1] /home/minho/.gradle/caches/transforms-3/0d2a9f7e09105a683b674af15383119e/transformed/material-icons-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.6.1] /home/minho/.gradle/caches/transforms-3/11a16147c3d9656fa1372cf9b6488ecc/transformed/material-icons-extended-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.6.1] /home/minho/.gradle/caches/transforms-3/11a16147c3d9656fa1372cf9b6488ecc/transformed/material-icons-extended-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.6.1] /home/minho/.gradle/caches/transforms-3/e5a5176189b79fab836394d8907b5cba/transformed/material-ripple-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.6.1] /home/minho/.gradle/caches/transforms-3/e5a5176189b79fab836394d8907b5cba/transformed/material-ripple-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.6.1] /home/minho/.gradle/caches/transforms-3/dec0e3daa6cb43121897f8602f8d7388/transformed/animation-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.6.1] /home/minho/.gradle/caches/transforms-3/dec0e3daa6cb43121897f8602f8d7388/transformed/animation-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.6.1] /home/minho/.gradle/caches/transforms-3/a9e740b8fd4fd59ca3a208b3aa353f1a/transformed/animation-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.6.1] /home/minho/.gradle/caches/transforms-3/a9e740b8fd4fd59ca3a208b3aa353f1a/transformed/animation-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.6.1] /home/minho/.gradle/caches/transforms-3/4481d6f15fa1344d77644a05e51969c8/transformed/foundation-layout-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.6.1] /home/minho/.gradle/caches/transforms-3/4481d6f15fa1344d77644a05e51969c8/transformed/foundation-layout-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.6.1] /home/minho/.gradle/caches/transforms-3/964c5f9b4f44a65bc5e54207207b39b9/transformed/foundation-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.6.1] /home/minho/.gradle/caches/transforms-3/964c5f9b4f44a65bc5e54207207b39b9/transformed/foundation-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.6.1] /home/minho/.gradle/caches/transforms-3/900ed0201abda58589b64549aa15b322/transformed/ui-unit-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.6.1] /home/minho/.gradle/caches/transforms-3/900ed0201abda58589b64549aa15b322/transformed/ui-unit-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.6.1] /home/minho/.gradle/caches/transforms-3/922b6335530d4ee9897fded8f35edee7/transformed/ui-geometry-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.6.1] /home/minho/.gradle/caches/transforms-3/922b6335530d4ee9897fded8f35edee7/transformed/ui-geometry-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.6.1] /home/minho/.gradle/caches/transforms-3/77053d6694ab7067269dec647ca93bd2/transformed/ui-util-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.6.1] /home/minho/.gradle/caches/transforms-3/77053d6694ab7067269dec647ca93bd2/transformed/ui-util-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.6.1] /home/minho/.gradle/caches/transforms-3/6446bb6e3a0f32a6dbd6953856db35bb/transformed/ui-graphics-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.6.1] /home/minho/.gradle/caches/transforms-3/6446bb6e3a0f32a6dbd6953856db35bb/transformed/ui-graphics-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.6.1] /home/minho/.gradle/caches/transforms-3/28be6ce508503cb1ba98de92a5bf2d20/transformed/ui-text-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.6.1] /home/minho/.gradle/caches/transforms-3/28be6ce508503cb1ba98de92a5bf2d20/transformed/ui-text-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.3.0] /home/minho/.gradle/caches/transforms-3/b52f3ca15aeb8706f0dd01ade598792e/transformed/emoji2-views-helper-1.3.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.3.0] /home/minho/.gradle/caches/transforms-3/b52f3ca15aeb8706f0dd01ade598792e/transformed/emoji2-views-helper-1.3.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] /home/minho/.gradle/caches/transforms-3/c59b412f9398d8c879c9d4f81d8871da/transformed/emoji2-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] /home/minho/.gradle/caches/transforms-3/c59b412f9398d8c879c9d4f81d8871da/transformed/emoji2-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/minho/.gradle/caches/transforms-3/197e50ec049d2deac5c463a45e23d1b3/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/minho/.gradle/caches/transforms-3/197e50ec049d2deac5c463a45e23d1b3/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0] /home/minho/.gradle/caches/transforms-3/ccc6b354f52e45fd754b1230d039317b/transformed/lifecycle-livedata-core-ktx-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0] /home/minho/.gradle/caches/transforms-3/ccc6b354f52e45fd754b1230d039317b/transformed/lifecycle-livedata-core-ktx-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.7.0] /home/minho/.gradle/caches/transforms-3/36edad7d70a375f5dec153d8d10e5605/transformed/lifecycle-livedata-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.7.0] /home/minho/.gradle/caches/transforms-3/36edad7d70a375f5dec153d8d10e5605/transformed/lifecycle-livedata-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.7.0] /home/minho/.gradle/caches/transforms-3/7ca6d3c89af2f80acc0d59f49b31195f/transformed/lifecycle-livedata-core-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.7.0] /home/minho/.gradle/caches/transforms-3/7ca6d3c89af2f80acc0d59f49b31195f/transformed/lifecycle-livedata-core-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.7.0] /home/minho/.gradle/caches/transforms-3/9a39911961de1a40cadcb68fbc81990d/transformed/lifecycle-runtime-ktx-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.7.0] /home/minho/.gradle/caches/transforms-3/9a39911961de1a40cadcb68fbc81990d/transformed/lifecycle-runtime-ktx-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.7.0] /home/minho/.gradle/caches/transforms-3/1b0d6c967b73b92264a220a7efdea991/transformed/lifecycle-viewmodel-savedstate-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.7.0] /home/minho/.gradle/caches/transforms-3/1b0d6c967b73b92264a220a7efdea991/transformed/lifecycle-viewmodel-savedstate-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0] /home/minho/.gradle/caches/transforms-3/565cd28e3adff95a869663b489ad1d6b/transformed/lifecycle-viewmodel-ktx-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0] /home/minho/.gradle/caches/transforms-3/565cd28e3adff95a869663b489ad1d6b/transformed/lifecycle-viewmodel-ktx-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.7.0] /home/minho/.gradle/caches/transforms-3/a42eb4b47d4a6adb9e2ecf9d7bf6e67b/transformed/lifecycle-viewmodel-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.7.0] /home/minho/.gradle/caches/transforms-3/a42eb4b47d4a6adb9e2ecf9d7bf6e67b/transformed/lifecycle-viewmodel-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.7.0] /home/minho/.gradle/caches/transforms-3/a0df5fa21ba4a66aa51ced72dc80d46c/transformed/lifecycle-runtime-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.7.0] /home/minho/.gradle/caches/transforms-3/a0df5fa21ba4a66aa51ced72dc80d46c/transformed/lifecycle-runtime-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose:2.7.0] /home/minho/.gradle/caches/transforms-3/7047fa204fc7b5742aa9b2541a104bf9/transformed/lifecycle-runtime-compose-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose:2.7.0] /home/minho/.gradle/caches/transforms-3/7047fa204fc7b5742aa9b2541a104bf9/transformed/lifecycle-runtime-compose-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0] /home/minho/.gradle/caches/transforms-3/6672f3c9898d8d3be81a0357c3739976/transformed/lifecycle-viewmodel-compose-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0] /home/minho/.gradle/caches/transforms-3/6672f3c9898d8d3be81a0357c3739976/transformed/lifecycle-viewmodel-compose-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.6.1] /home/minho/.gradle/caches/transforms-3/53660c6bc60bb5abd8b2ab96ac001e40/transformed/ui-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.6.1] /home/minho/.gradle/caches/transforms-3/53660c6bc60bb5abd8b2ab96ac001e40/transformed/ui-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.8.2] /home/minho/.gradle/caches/transforms-3/9eddd3e852ab4cbcda26accd1cc9890e/transformed/activity-ktx-1.8.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.8.2] /home/minho/.gradle/caches/transforms-3/9eddd3e852ab4cbcda26accd1cc9890e/transformed/activity-ktx-1.8.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.8.2] /home/minho/.gradle/caches/transforms-3/261c68a9979853851a914ada7411bf31/transformed/activity-compose-1.8.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.8.2] /home/minho/.gradle/caches/transforms-3/261c68a9979853851a914ada7411bf31/transformed/activity-compose-1.8.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity:1.8.2] /home/minho/.gradle/caches/transforms-3/6f9ca5f562cd4c3be9918eaacc88e24a/transformed/activity-1.8.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.8.2] /home/minho/.gradle/caches/transforms-3/6f9ca5f562cd4c3be9918eaacc88e24a/transformed/activity-1.8.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /home/minho/.gradle/caches/transforms-3/76a8a72954abe157185f0f89cccebe22/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /home/minho/.gradle/caches/transforms-3/76a8a72954abe157185f0f89cccebe22/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /home/minho/.gradle/caches/transforms-3/c1a735e6907d0ed6b7fe4c67c3079903/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /home/minho/.gradle/caches/transforms-3/c1a735e6907d0ed6b7fe4c67c3079903/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager:viewpager:1.0.0] /home/minho/.gradle/caches/transforms-3/c56104e1f3fd02d0e6020bb0096e5593/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] /home/minho/.gradle/caches/transforms-3/c56104e1f3fd02d0e6020bb0096e5593/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.0.0] /home/minho/.gradle/caches/transforms-3/08f84408be1ed66a903cc8fd49868930/transformed/customview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.0.0] /home/minho/.gradle/caches/transforms-3/08f84408be1ed66a903cc8fd49868930/transformed/customview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.autofill:autofill:1.0.0] /home/minho/.gradle/caches/transforms-3/b0730cffa693c99bdef302d5d85dc4ad/transformed/autofill-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.0.0] /home/minho/.gradle/caches/transforms-3/b0730cffa693c99bdef302d5d85dc4ad/transformed/autofill-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/minho/.gradle/caches/transforms-3/5da156a307f671a1acd9cb1d725159eb/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/minho/.gradle/caches/transforms-3/5da156a307f671a1acd9cb1d725159eb/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.core:core-ktx:1.12.0] /home/minho/.gradle/caches/transforms-3/dd6eed51196249776d41f0ed53f68ad9/transformed/core-ktx-1.12.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.12.0] /home/minho/.gradle/caches/transforms-3/dd6eed51196249776d41f0ed53f68ad9/transformed/core-ktx-1.12.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.room:room-runtime:2.6.1] /home/minho/.gradle/caches/transforms-3/a25d58961d33d0e0930cfe6ac8840665/transformed/room-runtime-2.6.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-runtime:2.6.1] /home/minho/.gradle/caches/transforms-3/a25d58961d33d0e0930cfe6ac8840665/transformed/room-runtime-2.6.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-ktx:2.6.1] /home/minho/.gradle/caches/transforms-3/47ce3c017d5ed778a9e73f5c752a4c0d/transformed/room-ktx-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.room:room-ktx:2.6.1] /home/minho/.gradle/caches/transforms-3/47ce3c017d5ed778a9e73f5c752a4c0d/transformed/room-ktx-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] /home/minho/.gradle/caches/transforms-3/b76eca825591d8d92c9e25cff9507f3b/transformed/sqlite-framework-2.4.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] /home/minho/.gradle/caches/transforms-3/b76eca825591d8d92c9e25cff9507f3b/transformed/sqlite-framework-2.4.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite:2.4.0] /home/minho/.gradle/caches/transforms-3/6aed3a26beeb24b3c26ef17bef14d1d9/transformed/sqlite-2.4.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite:2.4.0] /home/minho/.gradle/caches/transforms-3/6aed3a26beeb24b3c26ef17bef14d1d9/transformed/sqlite-2.4.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.6.1] /home/minho/.gradle/caches/transforms-3/d5e211d087d4a54ca18dfe8ea87a36ef/transformed/runtime-saveable-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.6.1] /home/minho/.gradle/caches/transforms-3/d5e211d087d4a54ca18dfe8ea87a36ef/transformed/runtime-saveable-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.6.1] /home/minho/.gradle/caches/transforms-3/f9beac430921d64e56a62f118a4f585b/transformed/runtime-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.6.1] /home/minho/.gradle/caches/transforms-3/f9beac430921d64e56a62f118a4f585b/transformed/runtime-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.0] /home/minho/.gradle/caches/transforms-3/c83f070e6c589fb8c6b34e2ea1cf94f6/transformed/annotation-experimental-1.4.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.0] /home/minho/.gradle/caches/transforms-3/c83f070e6c589fb8c6b34e2ea1cf94f6/transformed/annotation-experimental-1.4.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/minho/.gradle/caches/transforms-3/9e5d2639a6c12c2781d2d60a50e19a65/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/minho/.gradle/caches/transforms-3/9e5d2639a6c12c2781d2d60a50e19a65/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /home/minho/.gradle/caches/transforms-3/79adc9f81a3e684b855d189fd8cc5c86/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /home/minho/.gradle/caches/transforms-3/79adc9f81a3e684b855d189fd8cc5c86/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/minho/.gradle/caches/transforms-3/ef6c8f7b5eb085645c93478335689895/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/minho/.gradle/caches/transforms-3/ef6c8f7b5eb085645c93478335689895/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/minho/.gradle/caches/transforms-3/762fd06f8e3adc0141093b1c828a5f05/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/minho/.gradle/caches/transforms-3/762fd06f8e3adc0141093b1c828a5f05/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/minho/.gradle/caches/transforms-3/c7765aae699dbdacb9976e91b09509b8/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/minho/.gradle/caches/transforms-3/c7765aae699dbdacb9976e91b09509b8/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.0.0] /home/minho/.gradle/caches/transforms-3/0573a5d521b5c80cf9298ea1319c7f2b/transformed/tracing-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.tracing:tracing:1.0.0] /home/minho/.gradle/caches/transforms-3/0573a5d521b5c80cf9298ea1319c7f2b/transformed/tracing-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:20:5-44
+MERGED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:20:5-44
+	android:targetSdkVersion
+		INJECTED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /home/minho/PycharmProjects/calc/android-app/app/src/main/AndroidManifest.xml
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.3.0] /home/minho/.gradle/caches/transforms-3/c59b412f9398d8c879c9d4f81d8871da/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/minho/.gradle/caches/transforms-3/197e50ec049d2deac5c463a45e23d1b3/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/minho/.gradle/caches/transforms-3/197e50ec049d2deac5c463a45e23d1b3/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/minho/.gradle/caches/transforms-3/c7765aae699dbdacb9976e91b09509b8/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/minho/.gradle/caches/transforms-3/c7765aae699dbdacb9976e91b09509b8/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.3.0] /home/minho/.gradle/caches/transforms-3/c59b412f9398d8c879c9d4f81d8871da/transformed/emoji2-1.3.0/AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.3.0] /home/minho/.gradle/caches/transforms-3/c59b412f9398d8c879c9d4f81d8871da/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.3.0] /home/minho/.gradle/caches/transforms-3/c59b412f9398d8c879c9d4f81d8871da/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.3.0] /home/minho/.gradle/caches/transforms-3/c59b412f9398d8c879c9d4f81d8871da/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.3.0] /home/minho/.gradle/caches/transforms-3/c59b412f9398d8c879c9d4f81d8871da/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.3.0] /home/minho/.gradle/caches/transforms-3/c59b412f9398d8c879c9d4f81d8871da/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.3.0] /home/minho/.gradle/caches/transforms-3/c59b412f9398d8c879c9d4f81d8871da/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/minho/.gradle/caches/transforms-3/197e50ec049d2deac5c463a45e23d1b3/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/minho/.gradle/caches/transforms-3/197e50ec049d2deac5c463a45e23d1b3/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/minho/.gradle/caches/transforms-3/197e50ec049d2deac5c463a45e23d1b3/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:30:17-78
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
+permission#com.presetcalc.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
+uses-permission#com.presetcalc.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.12.0] /home/minho/.gradle/caches/transforms-3/c8a4ceab6a6e88d61d161e3f0451f51c/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
+service#androidx.room.MultiInstanceInvalidationService
+ADDED from [androidx.room:room-runtime:2.6.1] /home/minho/.gradle/caches/transforms-3/a25d58961d33d0e0930cfe6ac8840665/transformed/room-runtime-2.6.1/AndroidManifest.xml:24:9-28:63
+	android:exported
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/minho/.gradle/caches/transforms-3/a25d58961d33d0e0930cfe6ac8840665/transformed/room-runtime-2.6.1/AndroidManifest.xml:27:13-37
+	tools:ignore
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/minho/.gradle/caches/transforms-3/a25d58961d33d0e0930cfe6ac8840665/transformed/room-runtime-2.6.1/AndroidManifest.xml:28:13-60
+	android:directBootAware
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/minho/.gradle/caches/transforms-3/a25d58961d33d0e0930cfe6ac8840665/transformed/room-runtime-2.6.1/AndroidManifest.xml:26:13-43
+	android:name
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/minho/.gradle/caches/transforms-3/a25d58961d33d0e0930cfe6ac8840665/transformed/room-runtime-2.6.1/AndroidManifest.xml:25:13-74
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/minho/.gradle/caches/transforms-3/4c0faf58a3078c1c7f96b387c785c3f7/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+uses-feature#android.hardware.camera.front
+ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:28:5-30:36
+	android:required
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:30:9-33
+	android:name
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:29:9-53
+uses-feature#android.hardware.camera.autofocus
+ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:33:5-35:36
+	android:required
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:35:9-33
+	android:name
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:34:9-57
+uses-feature#android.hardware.camera.flash
+ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:36:5-38:36
+	android:required
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:38:9-33
+	android:name
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:37:9-53
+uses-feature#android.hardware.screen.landscape
+ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:39:5-41:36
+	android:required
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:41:9-33
+	android:name
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:40:9-57
+uses-feature#android.hardware.wifi
+ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:42:5-44:36
+	android:required
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:44:9-33
+	android:name
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:43:9-45
+activity#com.journeyapps.barcodescanner.CaptureActivity
+ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:47:9-53:63
+	android:screenOrientation
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:50:13-56
+	android:clearTaskOnLaunch
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:49:13-45
+	android:stateNotNeeded
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:51:13-42
+	android:windowSoftInputMode
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:53:13-60
+	android:theme
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:52:13-54
+	android:name
+		ADDED from [com.journeyapps:zxing-android-embedded:4.3.0] /home/minho/.gradle/caches/transforms-3/acdcfb0f21f45c84904f57ff157a4775/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:48:13-74
